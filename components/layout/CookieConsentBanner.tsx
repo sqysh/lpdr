@@ -78,7 +78,7 @@ export function CookieConsentBanner() {
               <button
                 type="button"
                 onClick={handleAccept}
-                className="flex-1 sm:flex-none min-h-10 px-4 py-2 text-[11px] font-mono tracking-eyebrow uppercase bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark hover:bg-secondary-light dark:hover:bg-secondary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+                className="flex-1 sm:flex-none min-h-10 px-4 py-2 text-[11px] font-mono tracking-eyebrow uppercase btn-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
               >
                 Accept
               </button>

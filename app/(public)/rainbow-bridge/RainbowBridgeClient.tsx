@@ -24,7 +24,7 @@ type Viewing = { src: string; dogName: string }
 const formatMonthYear = (date: string) => new Date(date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
 const ctaClass =
-  'inline-flex items-center gap-3 px-6 py-3.5 text-sm uppercase tracking-widest text-white bg-primary-light dark:bg-primary-dark hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2 focus-visible:ring-offset-bg-light dark:focus-visible:ring-offset-bg-dark'
+  'inline-flex items-center gap-3 px-6 py-3.5 text-sm uppercase tracking-widest btn-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2 focus-visible:ring-offset-bg-light dark:focus-visible:ring-offset-bg-dark'
 
 function PhotoViewer({ viewing, onClose }: { viewing: Viewing | null; onClose: () => void }) {
   useEffect(() => {

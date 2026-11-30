@@ -1,7 +1,8 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { SLIDES } from 'lib/constants/home.constants'
 import { AuctionCountdown } from './AuctionCountdown'
 import { HeroAuction } from './Hero'
-import { CarouselPauseButton } from './CarouselPauseButton'
+import { BAR_BUTTON, CarouselPauseButton } from './CarouselPauseButton'
 
 export function HeroMobileBar({
   hasEvent,
@@ -25,16 +26,18 @@ export function HeroMobileBar({
   return (
     <div className="968:hidden">
       {/* Thin horizontal countdown */}
-      <div className="border-b border-border-light dark:border-border-dark">
-        {hasEvent ? <AuctionCountdown auction={auction} variant="horizontal" /> : null}
-      </div>
+      {hasEvent && (
+        <div className="border-b border-white/10">
+          <AuctionCountdown auction={auction} variant="horizontal" />
+        </div>
+      )}
 
-      {/* Dots / counter / arrows row */}
-      <div className="flex items-center justify-between gap-2 px-3 min-[400px]:px-4 py-3">
-        <CarouselPauseButton stopped={stopped} onToggle={onToggleStopped} />
+      {/* Pause / dots / arrows. Every control is a 44px target, Apple's minimum for touch. An unfolded phone
+          turned sideways gets HeroGlassRail down the left edge instead */}
+      <div className="flex 768:short:hidden 968:short:flex items-center justify-between gap-2 px-3 min-[400px]:px-4 py-2 short:py-0.5 short:pl-[max(1.75rem,env(safe-area-inset-left))] short:pr-[max(1.75rem,env(safe-area-inset-right))]">
+        <CarouselPauseButton stopped={stopped} onToggle={onToggleStopped} className="w-11 h-11" />
 
-        {/* Dots */}
-        <div className="flex items-center gap-1 shrink" aria-label="Slides">
+        <div className="flex items-center" aria-label="Slides">
           {SLIDES.map((s, i) => (
             <button
               key={s.id}
@@ -42,70 +45,25 @@ export function HeroMobileBar({
               aria-current={i === current ? 'true' : undefined}
               aria-label={`Slide ${i + 1} of ${SLIDES.length}`}
               onClick={() => goTo(i)}
-              // The visible dot is tiny, so the button around it is 24px to be tappable
-              className="w-6 h-6 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="group w-9 h-11 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:focus-visible:ring-primary-dark"
             >
-              {i === current ? (
-                <span className="relative flex items-center justify-center w-4 h-4" aria-hidden="true">
-                  <span className="absolute inset-0 border-2 border-primary-light dark:border-primary-dark" />
-                  <span className="w-1.5 h-1.5 bg-primary-light dark:bg-primary-dark" />
-                </span>
-              ) : (
-                <span className="w-1.5 h-1.5 bg-muted-light/40 dark:bg-on-dark/40 transition-colors" aria-hidden="true" />
-              )}
+              {/* The current slide stretches into a bar, so position reads at a glance without a counter */}
+              <span
+                aria-hidden="true"
+                className={`h-2 transition-all duration-300 ${
+                  i === current ? 'w-6 bg-cyan-400 dark:bg-primary-dark' : 'w-2 bg-white/35 group-hover:bg-white/60'
+                }`}
+              />
             </button>
           ))}
         </div>
 
-        {/* Counter */}
-        <span
-          className="hidden min-[360px]:inline text-[10px] font-mono tracking-eyebrow tabular-nums text-muted-light dark:text-muted-dark shrink-0"
-          aria-hidden="true"
-        >
-          {String(current + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}
-        </span>
-
-        {/* Prev / Next */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={goPrev}
-            type="button"
-            aria-label="Previous slide"
-            className="w-8 h-8 flex items-center justify-center border border-border-light dark:border-border-dark text-muted-light dark:text-muted-dark hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
-          >
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={goPrev} aria-label="Previous slide" className={`${BAR_BUTTON} w-11 h-11`}>
+            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
           </button>
-          <button
-            onClick={goNext}
-            type="button"
-            aria-label="Next slide"
-            className="w-8 h-8 flex items-center justify-center border border-border-light dark:border-border-dark text-muted-light dark:text-muted-dark hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
-          >
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
+          <button type="button" onClick={goNext} aria-label="Next slide" className={`${BAR_BUTTON} w-11 h-11`}>
+            <ChevronRight className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
       </div>

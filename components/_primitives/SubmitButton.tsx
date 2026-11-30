@@ -22,13 +22,11 @@ export function SubmitButton({
       type={onClick ? 'button' : 'submit'}
       onClick={onClick}
       disabled={!ready}
-      whileHover={ready ? { scale: 1.02 } : {}}
-      whileTap={ready ? { scale: 0.98 } : {}}
       aria-disabled={!ready}
       className={`w-full font-black text-[11px] tracking-eyebrow uppercase font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark flex items-center overflow-hidden
         ${
           ready
-            ? 'bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white cursor-pointer'
+            ? 'btn-cta cursor-pointer'
             : 'bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark border-2 border-border-light dark:border-border-dark cursor-not-allowed'
         }`}
     >

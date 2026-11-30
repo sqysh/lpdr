@@ -86,7 +86,7 @@ export function CartToast() {
               <Link
                 href="/checkout"
                 onClick={onClose}
-                className={`${actionLink} bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white duration-200`}
+                className={`${actionLink} btn-cta`}
               >
                 Checkout
               </Link>

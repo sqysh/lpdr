@@ -11,8 +11,8 @@ const SHOWN = 3
 // Columns match the number of dogs, so two dogs fill the row instead of leaving a third of it empty
 const GRID_COLS: Record<number, string> = {
   1: 'sm:grid-cols-1 max-w-xl',
-  2: 'sm:grid-cols-2',
-  3: 'sm:grid-cols-2 lg:grid-cols-3'
+  2: '620:grid-cols-2',
+  3: '620:grid-cols-2 lg:grid-cols-3'
 }
 
 function needs(dog: IWelcomeWiener) {
@@ -81,7 +81,7 @@ export const WelcomeWienersBlock = ({ data }: { data: IWelcomeWiener[] }) => {
           ) : (
             <Link
               href="/donate"
-              className="inline-flex items-center gap-2 self-start px-6 py-3 border-2 border-primary-light dark:border-primary-dark text-text-light dark:text-text-dark text-xs font-mono tracking-eyebrow uppercase hover:bg-primary-light dark:hover:bg-primary-dark hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="inline-flex items-center gap-2 self-start px-6 py-3 group btn-outline text-xs font-mono tracking-eyebrow uppercase"
             >
               <LinkBody icon={<ArrowRight className="w-4 h-4" aria-hidden="true" />} label="Make a donation" />
             </Link>

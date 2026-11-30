@@ -102,7 +102,7 @@ export function AdoptionFeeWelcomeModal({
                 {/* CTA */}
                 <button
                   onClick={onClose}
-                  className="w-full py-3 px-6 bg-primary-light dark:bg-primary-dark hover:opacity-90 text-white text-sm font-semibold transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2"
+                  className="w-full py-3 px-6 btn-cta text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2"
                 >
                   Sounds good →
                 </button>

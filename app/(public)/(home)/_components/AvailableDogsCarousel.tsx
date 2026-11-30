@@ -86,7 +86,7 @@ export const AvailableDogsBlock = ({ data }) => {
           </p>
           <Link
             href="/dachshunds"
-            className="inline-flex items-center gap-2 px-8 py-3 border-2 border-primary-light dark:border-primary-dark text-text-light dark:text-text-dark text-sm font-nunito font-semibold tracking-wide hover:bg-primary-light dark:hover:bg-primary-dark hover:text-white dark:hover:text-bg-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+            className="inline-flex items-center gap-2 px-8 py-3 group btn-outline text-sm font-nunito font-semibold tracking-wide"
           >
             <LinkBody icon={<ArrowRight className="w-4 h-4" aria-hidden="true" />} label="Browse all dogs" />
           </Link>
@@ -147,12 +147,12 @@ export const AvailableDogsBlock = ({ data }) => {
       <div className="relative">
         {/* Edge fades show there's more to scroll, and drop away at either end */}
         <div
-          className="absolute top-0 right-0 w-24 sm:w-32 h-full bg-linear-to-l from-bg-light dark:from-bg-dark to-transparent z-10 pointer-events-none transition-opacity duration-300"
+          className="absolute top-0 right-0 w-10 sm:w-16 h-full bg-linear-to-l from-bg-light/70 dark:from-bg-dark/70 to-transparent z-10 pointer-events-none transition-opacity duration-300"
           style={{ opacity: atEnd ? 0 : 1 }}
           aria-hidden="true"
         />
         <div
-          className="absolute top-0 left-0 w-16 h-full bg-linear-to-r from-bg-light dark:from-bg-dark to-transparent z-10 pointer-events-none transition-opacity duration-300"
+          className="absolute top-0 left-0 w-8 sm:w-10 h-full bg-linear-to-r from-bg-light/70 dark:from-bg-dark/70 to-transparent z-10 pointer-events-none transition-opacity duration-300"
           style={{ opacity: atStart ? 0 : 1 }}
           aria-hidden="true"
         />
@@ -179,7 +179,7 @@ export const AvailableDogsBlock = ({ data }) => {
                   key={dog.id}
                   data-card
                   variants={card}
-                  className="shrink-0 snap-start w-[72vw] xs:w-[60vw] sm:w-[42vw] lg:w-[23vw] min-w-56 max-w-72"
+                  className="shrink-0 snap-start w-[72vw] xs:w-[60vw] sm:w-[42vw] lg:w-[23vw] min-w-56 max-w-72 short:max-w-60"
                 >
                   <Link
                     href={`/dachshunds/${dog.id}`}

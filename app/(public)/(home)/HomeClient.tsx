@@ -28,7 +28,7 @@ export const HomeClient = ({
       <AuctionDonationsBanner />
       <LPDRLogo />
       <DogGalleryBlock />
-      <WaysToHelpBlock />
+      <WaysToHelpBlock memorialsEnabled={memorialsEnabled} />
       <ApplicationsBlock />
       <WelcomeWienersBlock data={welcomeWieners?.data} />
       <InstagramBlock />

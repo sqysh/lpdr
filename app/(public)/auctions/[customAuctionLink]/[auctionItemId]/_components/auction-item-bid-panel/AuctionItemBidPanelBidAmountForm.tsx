@@ -60,7 +60,7 @@ export function AuctionItemBidPanelBidAmountForm(props: Props) {
           type="button"
           onClick={onSubmit}
           disabled={disabled}
-          className="btn-shimmer relative overflow-hidden shrink-0 flex items-center gap-2 px-5 bg-primary-light dark:bg-primary-dark text-white hover:bg-secondary-light dark:hover:bg-secondary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn-shimmer relative shrink-0 flex items-center gap-2 px-5 btn-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {submitting ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <Gavel size={14} aria-hidden="true" />}
           <span className="text-f10 font-mono tracking-eyebrow uppercase font-black">{submitting ? 'Bidding' : submitLabel}</span>

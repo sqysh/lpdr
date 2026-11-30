@@ -144,7 +144,7 @@ export function Step3Address({
                       setShowReplaceModal(false)
                       onNext()
                     }}
-                    className="w-full py-3.5 text-[10px] font-mono tracking-eyebrow uppercase bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+                    className="w-full py-3.5 text-[10px] font-mono tracking-eyebrow uppercase btn-cta focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
                   >
                     Save &amp; continue
                   </button>
@@ -302,7 +302,7 @@ export function Step3Address({
             aria-disabled={!isValid}
             className={`flex-1 py-4 font-black text-[11px] tracking-eyebrow uppercase font-mono transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark flex items-center justify-center gap-2 ${
               isValid
-                ? 'bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white cursor-pointer'
+                ? 'btn-cta cursor-pointer'
                 : 'bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark border-2 border-border-light dark:border-border-dark cursor-not-allowed'
             }`}
           >

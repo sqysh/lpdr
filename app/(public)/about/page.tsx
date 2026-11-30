@@ -160,7 +160,7 @@ export default function AboutPage() {
             >
               <Link
                 href="/dachshunds"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-primary-light dark:bg-primary-dark text-white text-[10px] font-mono tracking-eyebrow uppercase hover:bg-secondary-light dark:hover:bg-secondary-dark transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 btn-cta text-[10px] font-mono tracking-eyebrow uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2"
               >
                 Meet the Dogs
                 <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />

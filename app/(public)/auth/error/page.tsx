@@ -42,7 +42,7 @@ export default async function AuthErrorPage({ searchParams }: { searchParams: Pr
           <div className="flex flex-col gap-3">
             <Link
               href="/auth/login"
-              className="w-full text-center px-6 py-3.5 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white text-[10px] font-mono font-black tracking-[0.25em] uppercase transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="w-full text-center px-6 py-3.5 btn-cta text-[10px] font-mono font-black tracking-[0.25em] uppercase focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
               Back to Sign In
             </Link>

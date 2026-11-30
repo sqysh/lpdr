@@ -118,7 +118,7 @@ export default function PublicContactModal() {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-[10px] font-mono tracking-eyebrow uppercase bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark hover:bg-secondary-light dark:hover:bg-secondary-dark transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 text-[10px] font-mono tracking-eyebrow uppercase btn-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
                 >
                   Close
                 </button>
@@ -195,7 +195,7 @@ export default function PublicContactModal() {
                     type="submit"
                     disabled={isSubmitting}
                     aria-busy={isSubmitting}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-primary-light dark:bg-primary-dark text-[10px] font-mono tracking-eyebrow uppercase text-white dark:text-bg-dark hover:bg-secondary-light dark:hover:bg-secondary-dark transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-2 px-4 py-2 btn-cta text-[10px] font-mono tracking-eyebrow uppercase focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSubmitting && <Loader2 size={11} className="animate-spin" aria-hidden="true" />}
                     {isSubmitting ? 'Sending...' : 'Send Message'}

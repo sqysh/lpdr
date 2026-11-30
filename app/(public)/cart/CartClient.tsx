@@ -79,7 +79,7 @@ export default function CartClient() {
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/merch"
-                  className="px-6 py-3 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white text-[10px] font-mono font-black tracking-[0.25em] uppercase transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+                  className="px-6 py-3 btn-cta text-[10px] font-mono font-black tracking-[0.25em] uppercase focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
                 >
                   <LinkSpinner label="Browse Merch" />
                 </Link>
@@ -188,7 +188,7 @@ export default function CartClient() {
                 <div className="px-5 pb-5 flex flex-col gap-2">
                   <Link
                     href="/checkout"
-                    className="w-full flex items-center justify-center py-3.5 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white text-[10px] font-mono font-black tracking-[0.25em] uppercase transition-colors duration-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+                    className="w-full flex items-center justify-center py-3.5 btn-cta text-[10px] font-mono font-black tracking-[0.25em] uppercase focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
                     aria-label={`Proceed to checkout — total ${formatMoney(total)}`}
                   >
                     <LinkSpinner label="Checkout" />

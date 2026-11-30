@@ -73,10 +73,11 @@ export const DogGalleryBlock = () => {
         </Link>
       </div>
 
-      {/* Full-bleed grid. Row heights come from the grid alone, so every tile lines up */}
+      {/* Full-bleed grid. Row heights come from the grid alone, so every tile lines up. Below sm the rows
+          grow with the width, so a wide two-column screen (an unfolded foldable) doesn't get squat tiles */}
       <ul
         aria-label="Photos of our dachshunds"
-        className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[160px] sm:auto-rows-[220px] lg:auto-rows-[300px] xl:auto-rows-[360px] 2xl:auto-rows-[420px]"
+        className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[max(160px,34vw)] sm:auto-rows-[220px] lg:auto-rows-[300px] xl:auto-rows-[360px] 2xl:auto-rows-[420px]"
       >
         {DOGS.map((dog, i) => (
           <motion.li

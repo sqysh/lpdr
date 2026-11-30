@@ -86,7 +86,20 @@ const ROWS: HelpRow[] = [
     : [])
 ]
 
-export const WaysToHelpBlock = () => {
+// Only listed while the memorials feature is switched on, the same check that shows the hero's Rainbow Bridge link
+const RAINBOW_BRIDGE: HelpRow = {
+  id: 9,
+  label: 'Rainbow Bridge',
+  description: 'Honor a dog who has crossed the bridge with a memorial and a gift in their name',
+  cost: 'Donation',
+  href: '/rainbow-bridge/remember',
+  cta: 'Remember'
+}
+
+export const WaysToHelpBlock = ({ memorialsEnabled }: { memorialsEnabled: boolean }) => {
+  // After Monthly Sponsor, with the other ways to give in someone's name
+  const rows = memorialsEnabled ? [...ROWS.slice(0, 4), RAINBOW_BRIDGE, ...ROWS.slice(4)] : ROWS
+
   return (
     <section
       aria-labelledby="ways-to-help-heading"
@@ -138,7 +151,7 @@ export const WaysToHelpBlock = () => {
           aria-label="Ways to support Little Paws Dachshund Rescue"
           className="space-y-0"
         >
-          {ROWS.map((row, i) => {
+          {rows.map((row, i) => {
             const isShaded = i % 2 === 0
             return (
               <motion.div

@@ -139,7 +139,7 @@ export function WelcomeWienerCard({
               type="button"
               onClick={() => products.forEach(handleAdd)}
               disabled={allAdded}
-              className="mt-4 w-full flex items-center justify-between px-4 py-3 bg-primary-light dark:bg-primary-dark text-white hover:bg-secondary-light dark:hover:bg-secondary-dark disabled:opacity-70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="mt-4 w-full flex items-center justify-between px-4 py-3 btn-cta disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
               <span className="text-[11px] font-mono tracking-eyebrow uppercase">{allAdded ? 'All added' : 'Add the whole list'}</span>
               <span className="text-sm font-mono font-bold tabular-nums">${total.toLocaleString()}</span>

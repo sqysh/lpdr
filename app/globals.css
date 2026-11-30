@@ -2,6 +2,8 @@
 @import "./terminal.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* A phone or foldable turned sideways: wide enough for tablet layouts but only ~400–600px tall */
+@custom-variant short (@media (orientation: landscape) and (max-height: 640px) and (pointer: coarse));
 
 /* ────────────────────────────────────────────────────────────────────────
    Design tokens
@@ -93,7 +95,15 @@
   --font-signature: var(--font-caveat), cursive;
 }
 
+/* The canvas past the page's edges (overscroll, and the strip Safari leaves around its floating toolbars)
+   takes the header/footer charcoal rather than white, so it reads as the footer continuing. The body
+   keeps the page color and fills at least one screen, so short pages don't show charcoal below them */
+html {
+  @apply bg-navbar-light dark:bg-navbar-dark;
+}
+
 body {
+  min-height: 100svh;
   font-family:
     var(--font-lato),
     system-ui,
@@ -138,18 +148,65 @@ input[type="number"]::-webkit-outer-spin-button {
   }
 }
 
+/* The sweep is a moving background inside the button's own box, so the button needn't clip its
+   overflow (which would also clip btn-cta's hover margin) */
 .btn-shimmer::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.25),
-    transparent
-  );
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.25) 50%, transparent 60%) no-repeat;
+  background-size: 300% 100%;
   animation: shimmer 2.5s ease-in-out infinite;
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shimmer::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The public site's main call-to-action. A hard offset block sits behind it (charcoal like the header on
+   light, the pink accent on dark); hover lifts the button off it and a press pushes it flat. It's only the
+   look, so each button keeps its own size, padding and type. Pair with `group` and a trailing arrow that
+   nudges on group-hover */
+@utility btn-cta {
+  /* The button moves up to 4px, so a pointer on its edge would slide off as it lifts, drop back on and
+     flicker. An invisible 6px margin counter-moves at the same speed, so the hover area never moves at all */
+  @apply relative before:absolute before:-inset-1.5 before:content-[''] before:transition-[translate] before:duration-150 before:ease-out;
+  @apply motion-safe:hover:before:translate-x-0.5 motion-safe:hover:before:translate-y-0.5;
+  @apply motion-safe:active:before:-translate-x-1 motion-safe:active:before:-translate-y-1;
+  @apply bg-primary-light text-white hover:bg-secondary-light dark:bg-primary-dark dark:text-bg-dark;
+  /* --cta-block lets a button on a charcoal surface (the header) pick a block color that still shows */
+  @apply shadow-[4px_4px_0_0_var(--cta-block,var(--color-navbar-light))] dark:shadow-[4px_4px_0_0_var(--color-secondary-dark)];
+  @apply hover:shadow-[6px_6px_0_0_var(--cta-block,var(--color-navbar-light))] dark:hover:shadow-[6px_6px_0_0_var(--color-secondary-dark)];
+  @apply motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5;
+  @apply active:shadow-none dark:active:shadow-none motion-safe:active:translate-x-1 motion-safe:active:translate-y-1;
+  /* Important so a button's own transition-colors (often shared with its disabled state) can't cancel the motion */
+  @apply transition-[translate,box-shadow,background-color]! duration-150! ease-out!;
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-bg-light dark:focus-visible:ring-offset-bg-dark;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+/* The outline partner to btn-cta, for secondary actions: page-colored with a brand border, sitting on an
+   offset block in the brand color itself (cyan on light, violet on dark). Same lift and press as btn-cta;
+   hover tints the inside rather than filling it, so the text never has to flip color */
+@utility btn-outline {
+  /* The button moves up to 4px, so a pointer on its edge would slide off as it lifts, drop back on and
+     flicker. An invisible 6px margin counter-moves at the same speed, so the hover area never moves at all */
+  @apply relative before:absolute before:-inset-1.5 before:content-[''] before:transition-[translate] before:duration-150 before:ease-out;
+  @apply motion-safe:hover:before:translate-x-0.5 motion-safe:hover:before:translate-y-0.5;
+  @apply motion-safe:active:before:-translate-x-1 motion-safe:active:before:-translate-y-1;
+  @apply border-2 border-primary-light dark:border-primary-dark bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark;
+  @apply hover:bg-primary-light/10 dark:hover:bg-primary-dark/15;
+  @apply shadow-[4px_4px_0_0_var(--color-primary-light)] dark:shadow-[4px_4px_0_0_var(--color-primary-dark)];
+  @apply hover:shadow-[6px_6px_0_0_var(--color-primary-light)] dark:hover:shadow-[6px_6px_0_0_var(--color-primary-dark)];
+  @apply motion-safe:hover:-translate-x-0.5 motion-safe:hover:-translate-y-0.5;
+  @apply active:shadow-none dark:active:shadow-none motion-safe:active:translate-x-1 motion-safe:active:translate-y-1;
+  @apply transition-[translate,box-shadow,background-color]! duration-150! ease-out!;
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-bg-light dark:focus-visible:ring-offset-bg-dark;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
 }
 
 @media print {
@@ -162,13 +219,13 @@ input[type="number"]::-webkit-outer-spin-button {
    Keyframes
    ──────────────────────────────────────────────────────────────────────── */
 
-/* Used by .btn-shimmer — includes skew for an angled sweep */
+/* Used by .btn-shimmer: walks the highlight band from off the left edge to off the right */
 @keyframes shimmer {
   0% {
-    transform: translateX(-150%) skewX(-12deg);
+    background-position: 150% 0;
   }
   100% {
-    transform: translateX(350%) skewX(-12deg);
+    background-position: -50% 0;
   }
 }
 

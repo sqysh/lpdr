@@ -6,6 +6,7 @@ import { HeroBackground } from './HeroBackground'
 import { SlideContent } from './SlideContent'
 import { HeroMobileBar } from './HeroMobileBar'
 import { HeroDesktopBar } from './HeroDesktopBar'
+import { HeroGlassRail } from './HeroGlassRail'
 import { CarouselArrows } from './CarouselArrows'
 import { AuctionStatus } from '@prisma/client'
 import { useReducedMotion } from 'framer-motion'
@@ -45,7 +46,7 @@ export const Hero = ({ auction, showRainbowBridge }: { auction: HeroAuction | nu
       ref={heroRef}
       aria-roledescription="carousel"
       aria-label="Featured"
-      className="relative w-full overflow-x-clip bg-bg-light dark:bg-bg-dark h-svh 1200:min-h-225 1200:h-full 1200:max-h-25 -mt-16 sm:-mt-33.5"
+      className="relative w-full overflow-x-clip bg-bg-light dark:bg-bg-dark min-h-svh short:min-h-lvh 1200:min-h-225 1200:h-full 1200:max-h-25 -mt-16 sm:-mt-33.5 short:-mt-12 sm:short:-mt-12"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -58,7 +59,7 @@ export const Hero = ({ auction, showRainbowBridge }: { auction: HeroAuction | nu
         <SlideContent slide={slide} index={current} total={SLIDES.length} />
         {/* In the flow above the bars on phones; on desktop the bars are absolute, so it sits above them on the right */}
         {showRainbowBridge && (
-          <div className="relative z-10 flex justify-center px-4 pb-6 968:absolute 968:right-0 968:bottom-50 968:p-0">
+          <div className="relative z-10 flex justify-center px-4 pb-6 short:pb-3 968:absolute 968:right-0 968:bottom-50 968:p-0">
             <RainbowBridgePerch />
           </div>
         )}
@@ -83,6 +84,14 @@ export const Hero = ({ auction, showRainbowBridge }: { auction: HeroAuction | nu
           />
         </div>
       </div>
+      <HeroGlassRail
+        current={current}
+        goTo={goTo}
+        goPrev={goPrev}
+        goNext={goNext}
+        stopped={stopped}
+        onToggleStopped={() => setStopped((s) => !s)}
+      />
       <CarouselArrows goNext={goNext} goPrev={goPrev} />
       {showRainbowBridge && <Butterfly containerRef={heroRef} route={heroRoute} zIndex={HERO_LAYERS} />}
     </section>

@@ -313,7 +313,7 @@ export default function PublicWelcomeWienerClient({ welcomeWiener }: { welcomeWi
                     type="button"
                     onClick={() => products.forEach(handleAddToCart)}
                     disabled={allAdded}
-                    className="mt-6 w-full flex items-center justify-between px-5 py-4 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark disabled:opacity-70 text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+                    className="mt-6 w-full flex items-center justify-between px-5 py-4 btn-cta disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
                   >
                     <span className="text-[11px] font-mono tracking-eyebrow uppercase">
                       {allAdded ? 'All added' : `Donate everything ${name} needs`}

@@ -6,7 +6,7 @@ import { signOut } from 'next-auth/react'
 import { AlertCircle, Loader2 } from 'lucide-react'
 
 const CTA =
-  'btn-shimmer relative overflow-hidden inline-flex items-center gap-2 px-5 py-3 bg-primary-light dark:bg-primary-dark text-white hover:bg-secondary-light dark:hover:bg-secondary-dark transition-colors text-f10 font-mono tracking-eyebrow uppercase font-black disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark'
+  'btn-shimmer relative inline-flex items-center gap-2 px-5 py-3 btn-cta text-f10 font-mono tracking-eyebrow uppercase font-black disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark'
 
 const QUIET =
   'inline-flex items-center gap-1.5 text-f10 font-mono tracking-eyebrow uppercase text-muted-light dark:text-muted-dark hover:text-text-light dark:hover:text-text-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark'

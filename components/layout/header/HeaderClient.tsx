@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { LayoutDashboard, LogIn, Menu, User } from 'lucide-react'
+import { Heart, LayoutDashboard, LogIn, Menu, User } from 'lucide-react'
 import GoogleTranslate from './GoogleTranslate'
 import { NavDropdown } from './NavDropdown'
 import { mainNavigationLinks } from 'lib/constants/navigation.constants'
@@ -11,7 +11,6 @@ import { useNavigationStore } from 'stores/navigation.store'
 import { useCartStore } from 'stores/cart.store'
 import { useModalsStore } from 'stores/modals.store'
 import { LinkBody } from 'components/_common/LinkBody'
-import { LinkSpinner } from 'components/_common/LinkSpinner'
 import { CartLinkContent } from './CartLinkContent'
 import { Role } from '@prisma/client'
 import { useEffect, useRef } from 'react'
@@ -29,7 +28,8 @@ const burger = `text-on-dark hover:text-primary-light dark:hover:text-primary-da
 const cartLink = `relative inline-flex items-center ${focusRing} rounded p-1`
 
 const donateButton =
-  'inline-flex items-center justify-center bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white font-mono uppercase transition-colors duration-200 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-white'
+  // The header is charcoal on light, so the block is a light cyan there instead of btn-cta's charcoal
+  'group btn-cta [--cta-block:#67e8f9] inline-flex items-center justify-center font-mono uppercase whitespace-nowrap focus-visible:ring-white'
 
 export function HeaderClient({
   hasActiveFee,
@@ -90,9 +90,11 @@ export function HeaderClient({
         className={`sticky top-(--staging-bar-height,0px) z-50 w-full transition-transform duration-300 ease-out ${hidden ? '-translate-y-full' : 'translate-y-0'}`}
       >
         {/* ── Top Bar (desktop/tablet only) ── */}
+        {/* A sideways phone is sm-wide but too short for this bar plus the desktop nav (134px), so it gets
+            the 64px phone header instead */}
         <header
           role="banner"
-          className="hidden sm:block pr-3.25 1336:pr-0 w-full mx-auto bg-topbar-light dark:bg-topbar-dark relative z-100 h-11"
+          className="hidden sm:block sm:short:hidden pr-3.25 1336:pr-0 w-full mx-auto bg-topbar-light dark:bg-topbar-dark relative z-100 h-11"
         >
           <div className="max-w-334 mx-auto flex items-center justify-between h-11">
             <div className="flex items-center space-x-4 lg:space-x-10">
@@ -135,7 +137,7 @@ export function HeaderClient({
         </header>
 
         {/* ── Mobile nav: burger / logo / cart + donate ── */}
-        <nav aria-label="Main navigation" className="sm:hidden bg-navbar-light dark:bg-navbar-dark relative z-40 h-16 px-4">
+        <nav aria-label="Main navigation" className="sm:hidden sm:short:block bg-navbar-light dark:bg-navbar-dark relative z-40 h-16 short:h-12 px-4 short:pl-[max(1.75rem,env(safe-area-inset-left))] short:pr-[max(1.75rem,env(safe-area-inset-right))]">
           <div className="grid grid-cols-3 items-center h-full">
             <div className="flex justify-start">
               <button
@@ -155,7 +157,7 @@ export function HeaderClient({
                 <Picture
                   src="/images/logos/logo.png"
                   alt="Little Paws Dachshund Rescue"
-                  className="block w-auto h-11 hover:opacity-80 transition-opacity"
+                  className="block w-auto h-11 short:h-9 hover:opacity-80 transition-opacity"
                   priority
                 />
               </Link>
@@ -180,7 +182,7 @@ export function HeaderClient({
         {/* ── Desktop nav (sm and up) ── */}
         <nav
           aria-label="Main navigation"
-          className="hidden sm:flex px-3.25 w-full mx-auto bg-navbar-light dark:bg-navbar-dark z-50 flex-col justify-center transition-[height] duration-300 ease-out h-22.5"
+          className="hidden sm:flex sm:short:hidden px-3.25 w-full mx-auto bg-navbar-light dark:bg-navbar-dark z-50 flex-col justify-center transition-[height] duration-300 ease-out h-22.5"
         >
           <div className="max-w-334 mx-auto w-full flex items-center justify-between relative">
             <div className="flex items-center gap-x-10">
@@ -216,15 +218,18 @@ export function HeaderClient({
               </ul>
             </nav>
 
-            <div className="origin-right transition-transform duration-300 ease-out hover:scale-105 active:scale-95">
-              <Link
-                href="/donate"
-                aria-label="Donate to Little Paws Dachshund Rescue today"
-                className={`${donateButton} gap-2 px-6 py-3 text-[10px] tracking-eyebrow focus-visible:ring-offset-2 focus-visible:ring-offset-primary-light dark:focus-visible:ring-offset-primary-dark w-25`}
-              >
-                <LinkSpinner label="Donate" />
-              </Link>
-            </div>
+            {/* Lifts off its block like the site's other main buttons; the heart beats while hovered */}
+            <Link
+              href="/donate"
+              aria-label="Donate to Little Paws Dachshund Rescue today"
+              className={`${donateButton} gap-2 px-6 py-3 text-[10px] tracking-eyebrow focus-visible:ring-offset-navbar-light dark:focus-visible:ring-offset-navbar-dark`}
+            >
+              <LinkBody
+                label="Donate"
+                spinnerClass="w-3.5 h-3.5"
+                icon={<Heart className="w-3.5 h-3.5 fill-current motion-safe:group-hover:animate-[heartbeat_1.2s_ease-in-out_infinite]" aria-hidden="true" />}
+              />
+            </Link>
           </div>
         </nav>
       </div>

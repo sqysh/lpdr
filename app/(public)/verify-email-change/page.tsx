@@ -29,7 +29,7 @@ export default async function VerifyEmailChangePage({
             </p>
             <Link
               href="/my-pack"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white text-[10px] font-mono tracking-[0.25em] uppercase transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="inline-flex items-center gap-2 px-6 py-3 btn-cta text-[10px] font-mono tracking-[0.25em] uppercase focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
               Go to My Pack
             </Link>
@@ -47,7 +47,7 @@ export default async function VerifyEmailChangePage({
             </p>
             <Link
               href="/my-pack"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white text-[10px] font-mono tracking-[0.25em] uppercase transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="inline-flex items-center gap-2 px-6 py-3 btn-cta text-[10px] font-mono tracking-[0.25em] uppercase focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
               Back to My Pack
             </Link>

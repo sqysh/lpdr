@@ -68,7 +68,7 @@ export function EditableSection({
               type="button"
               onClick={onSave}
               disabled={saving}
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark disabled:opacity-50 disabled:cursor-not-allowed text-white text-f10 uppercase tracking-[0.25em] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 btn-cta disabled:opacity-50 disabled:cursor-not-allowed text-f10 uppercase tracking-[0.25em] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
               {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />}
               {saving ? 'Saving...' : saveLabel}

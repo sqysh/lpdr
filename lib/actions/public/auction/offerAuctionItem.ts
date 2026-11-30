@@ -30,7 +30,7 @@ export async function offerAuctionItem(input: unknown): Promise<ActionResult<nul
       to: INBOX.auctions,
       replyTo: email,
       subject: `[Auction item] ${item}`,
-      html: contactEmailTemplate({ name, email, subject: `Holiday auction item: ${item}`, message })
+      html: contactEmailTemplate({ name, email, subject: `Auction item: ${item}`, message })
     })
 
     if (result.error || !result.data?.id) throw new Error(result.error?.message ?? 'Resend returned no message id')

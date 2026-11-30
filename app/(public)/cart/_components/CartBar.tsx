@@ -144,7 +144,7 @@ export function CartBar() {
             {/* Checkout */}
             <Link
               href="/checkout"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-[10px] font-mono tracking-eyebrow uppercase bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-[10px] font-mono tracking-eyebrow uppercase btn-cta focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
               Checkout
               <ArrowRight className="w-3 h-3" aria-hidden="true" />

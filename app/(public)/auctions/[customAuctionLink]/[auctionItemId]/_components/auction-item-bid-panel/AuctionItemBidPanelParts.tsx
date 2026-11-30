@@ -255,7 +255,7 @@ export function NameBeforeBid() {
       <button
         type="submit"
         disabled={saving || !firstName.trim()}
-        className="w-full min-h-12 flex items-center justify-center gap-2 bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white text-f10 font-mono tracking-eyebrow uppercase font-black disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+        className="w-full min-h-12 flex items-center justify-center gap-2 btn-cta text-f10 font-mono tracking-eyebrow uppercase font-black disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
       >
         {saving && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
         {saving ? 'Saving' : 'Continue to bid'}

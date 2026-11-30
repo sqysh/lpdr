@@ -211,7 +211,7 @@ export default function PublicMerchItemDetailsClient({ product }: { product: any
               type="button"
               onClick={handleAddToCart}
               disabled={!canAdd}
-              className="w-full sm:w-auto bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-[10px] tracking-eyebrow uppercase py-4 px-10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
+              className="w-full sm:w-auto btn-cta disabled:opacity-40 disabled:cursor-not-allowed font-black text-[10px] tracking-eyebrow uppercase py-4 px-10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
               {outOfStock ? 'Sold Out' : 'Add to Cart'}
             </button>

@@ -45,7 +45,7 @@ const stepFor = ({ hasCard, hasAddress }: AutoPayStatus): Step => (!hasCard ? 'c
 
 const BUTTON =
   'inline-flex items-center gap-2 min-h-10 px-4 text-[11px] font-mono tracking-tag uppercase font-black disabled:opacity-60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark'
-const PRIMARY = `${BUTTON} bg-primary-light dark:bg-primary-dark text-white hover:bg-secondary-light dark:hover:bg-secondary-dark`
+const PRIMARY = `${BUTTON} btn-cta`
 const SECONDARY = `${BUTTON} border border-border-light dark:border-border-dark text-muted-light dark:text-muted-dark hover:text-text-light dark:hover:text-text-dark`
 
 export function AutoPayPrompt({ autoPay, isEnded }: Props) {

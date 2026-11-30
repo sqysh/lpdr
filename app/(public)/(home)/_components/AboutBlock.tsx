@@ -23,7 +23,7 @@ export const AboutBlock = () => {
           variants={imageReveal}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.1 }}
           className="order-2 1200:order-1 relative w-full max-w-xl mx-auto mt-8 overflow-hidden 1200:absolute 1200:top-0 1200:left-0 1200:max-w-3xl 1200:w-[min(calc((100vw-75rem)/2+24rem),50vw)] 1200:mt-0 1200:mx-0 block"
         >
           <Picture
@@ -48,7 +48,7 @@ export const AboutBlock = () => {
             variants={container}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.05 }}
             className="col-span-12 1200:col-span-7 1200:col-start-6 space-y-5 sm:space-y-6"
           >
             {/* Eyebrow */}
@@ -106,7 +106,7 @@ export const AboutBlock = () => {
               <Link
                 href="/about"
                 aria-label="Learn more about Little Paws Dachshund Rescue"
-                className="inline-flex items-center justify-center w-full min-w-30 xs:w-auto px-8 sm:px-11 py-3 sm:py-3.5 border-2 border-primary-light dark:border-primary-dark text-text-light dark:text-text-dark text-sm font-semibold font-nunito tracking-wide hover:bg-primary-light dark:hover:bg-primary-dark hover:text-white dark:hover:text-bg-dark transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center w-full min-w-30 xs:w-auto px-8 sm:px-11 py-3 sm:py-3.5 group btn-outline text-sm font-semibold font-nunito tracking-wide"
               >
                 <LinkSpinner label="More about us" />
               </Link>

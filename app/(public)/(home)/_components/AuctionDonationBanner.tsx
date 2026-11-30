@@ -4,13 +4,13 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Check, Mail } from 'lucide-react'
+import { ArrowRight, Check, Mail } from 'lucide-react'
 import { FormError, FormField, SubmitButton } from 'components/_primitives'
 import { INBOX, mailto } from 'lib/constants/email.constants'
 import { auctionOfferSchema, type AuctionOfferInput } from 'lib/schemas/auction-offer.schema'
 import { offerAuctionItem } from 'lib/actions/public/auction/offerAuctionItem'
 
-const IDEAS = ['Handmade', 'Store bought', 'Holiday gifts', 'Dachshund or not']
+const IDEAS = ['Handmade', 'Store bought', 'Gift cards & experiences', 'Dachshund or not']
 
 function OfferForm({ onSent }: { onSent: () => void }) {
   const [error, setError] = useState<string | null>(null)
@@ -94,7 +94,7 @@ export function AuctionDonationsBanner() {
           <div className="flex items-center gap-3" aria-hidden="true">
             <div className="w-6 sm:w-8 h-px bg-primary-light dark:bg-primary-dark" />
             <p className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-muted-light dark:text-muted-dark font-nunito">
-              Holiday Auction
+              Our Auctions
             </p>
           </div>
 
@@ -108,7 +108,7 @@ export function AuctionDonationsBanner() {
           </h2>
 
           <p className="mt-5 text-base text-text-light dark:text-text-dark leading-relaxed max-w-xl">
-            Makers, artisans and shoppers, would you like to donate an item to our Holiday Auction? 100% of what it raises goes to our
+            Makers, artisans and shoppers, would you like to donate an item to one of our auctions? 100% of what it raises goes to our
             current and future foster dogs, aka vet bills.
           </p>
 
@@ -132,15 +132,12 @@ export function AuctionDonationsBanner() {
             <OfferForm onSent={() => setSent(true)} />
           ) : (
             <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setOpen(true)}
-                className="inline-flex items-center justify-center px-6 py-3.5 bg-primary-light dark:bg-primary-dark text-white text-[10px] font-mono tracking-eyebrow uppercase hover:bg-secondary-light dark:hover:bg-secondary-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
-              >
+              <button type="button" onClick={() => setOpen(true)} className="group btn-cta self-start sm:self-auto inline-flex items-center justify-center gap-2.5 min-h-11 px-6 py-3.5 text-[11px] font-mono tracking-eyebrow uppercase">
                 Offer an item
+                <ArrowRight className="w-3.5 h-3.5 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" aria-hidden="true" />
               </button>
               <a
-                href={mailto(INBOX.auctions, 'Holiday auction donation')}
+                href={mailto(INBOX.auctions, 'Auction donation')}
                 className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted-light dark:text-muted-dark hover:text-primary-light dark:hover:text-primary-dark"
               >
                 <Mail className="w-3 h-3" aria-hidden="true" />

@@ -126,7 +126,7 @@ export function Step4Payment({
             ${
               !isSubmitReady
                 ? 'bg-surface-light dark:bg-surface-dark text-muted-light dark:text-muted-dark border-2 border-border-light dark:border-border-dark cursor-not-allowed'
-                : 'bg-primary-light dark:bg-primary-dark hover:bg-secondary-light dark:hover:bg-secondary-dark text-white cursor-pointer'
+                : 'btn-cta cursor-pointer'
             }`}
         >
           {loading ? (
