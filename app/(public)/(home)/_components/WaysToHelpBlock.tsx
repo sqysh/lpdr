@@ -37,7 +37,7 @@ const ROWS: HelpRow[] = [
     label: 'Welcome Wiener',
     description: "Sponsor a dog's profile and help them get noticed",
     cost: '$10+',
-    href: '/welcome-wieners',
+    href: '/welcomewieners',
     cta: 'Boost a Dog'
   },
   {
@@ -61,7 +61,7 @@ const ROWS: HelpRow[] = [
     label: 'Bid at Auction',
     description: 'Win unique items while funding our mission',
     cost: 'Your Bid',
-    href: '/auction',
+    href: '/auctions',
     cta: 'View Auction'
   },
   {
