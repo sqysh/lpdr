@@ -20,7 +20,7 @@ export default async function createNewsletterIssue(input: CreateNewsletterIssue
   if (!month || !MONTHS.includes(month as (typeof MONTHS)[number])) {
     return { success: false, error: 'A valid month is required', data: null }
   }
-  if (!year || YEAR_REGEX.test(year)) {
+  if (!year || !YEAR_REGEX.test(year)) {
     return { success: false, error: 'A valid four-digit year is required', data: null }
   }
   if (!pdfUrl) {
