@@ -21,6 +21,8 @@ type Props = {
   uploadProgress: number
   type: SellingFormat
   showBuyNow: boolean
+  // An auction-format item nobody has bid on can still be repriced while live
+  canReprice: boolean
 }
 
 function AccessTag({ access }: { access: Exclude<FieldAccess, 'none'> }) {
@@ -55,13 +57,14 @@ function FieldGroup({ title, access, children }: { title: string; access: FieldA
 }
 
 export function AuctionItemFields(props: Props) {
-  const { auctionId, control, status, isActive, isUpdating, isSubmitting, uploadProgress, type, showBuyNow } = props
+  const { auctionId, control, status, isActive, isUpdating, isSubmitting, uploadProgress, type, showBuyNow, canReprice } = props
 
   const { field: requiresShipping } = useController({ control, name: 'requiresShipping' })
 
   // New items can be added while bidding is open. It is the items already taking bids that lock,
   // so a brand new item on a live auction is fully editable right up until it is saved.
   const isLocked = isActive && isUpdating
+  const isPriceLocked = isLocked && !canReprice
 
   return (
     <div className="flex flex-col gap-6 min-w-0">
@@ -71,7 +74,9 @@ export function AuctionItemFields(props: Props) {
           <div className="flex flex-col gap-1.5">
             <p className="text-f10 font-mono leading-relaxed">Bidding is open on this auction.</p>
             <p className="text-f10 font-mono opacity-80 leading-relaxed">
-              {isLocked
+              {isLocked && !isPriceLocked
+                ? 'You can still change the name, description, photos and starting price. The price locks as soon as the first bid comes in. Shipping stays locked until the auction ends.'
+                : isLocked
                 ? 'You can still change the name, description and photos. Price, quantity and shipping stay locked until the auction ends, so nobody is bidding on different terms than the ones they started with.'
                 : 'This item goes up for bidding the moment you save it, so check the price and quantity first. They lock once it is live.'}
             </p>
@@ -95,7 +100,7 @@ export function AuctionItemFields(props: Props) {
           />
         </FieldGroup>
 
-        <FieldGroup title="Pricing" access={isLocked ? 'locked' : 'none'}>
+        <FieldGroup title="Pricing" access={isPriceLocked ? 'locked' : isLocked ? 'editable' : 'none'}>
           <div className="grid grid-cols-2 gap-x-3 gap-y-5">
             {type === 'AUCTION' && (
               <ControlledField control={control} name="startingPrice" label="Starting Price" type="number" placeholder="0.00" required />

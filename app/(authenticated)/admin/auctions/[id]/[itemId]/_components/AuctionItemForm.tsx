@@ -31,6 +31,7 @@ type Props = {
     totalQuantity: number
     requiresShipping: boolean
     shippingCosts: number
+    totalBids: number
     photos: IAuctionItemPhoto[]
   }
   auctionId: string
@@ -167,6 +168,7 @@ export function AuctionItemForm({ auctionItem, auctionId, type, auctionStatus }:
               uploadProgress={uploadProgress}
               type={type}
               showBuyNow={showBuyNow}
+              canReprice={type === 'AUCTION' && auctionItem?.totalBids === 0}
             />
 
             {/* Right: photos and danger zone */}

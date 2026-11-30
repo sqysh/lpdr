@@ -32,7 +32,7 @@ export const updateAuctionItem = async (id: string, input: unknown): Promise<Act
   try {
     const item = await prisma.auctionItem.findFirst({
       where: { id, auctionId },
-      select: { totalBids: true, auction: { select: { status: true } } }
+      select: { totalBids: true, sellingFormat: true, auction: { select: { status: true } } }
     })
 
     if (!item) return { success: false, data: null, error: 'Item not found' }
@@ -45,7 +45,8 @@ export const updateAuctionItem = async (id: string, input: unknown): Promise<Act
     const isAuction = sellingFormat === 'AUCTION'
 
     // While an auction is live, only the copy can change — prices and format
-    // are locked so bidders aren't chasing a moving target.
+    // are locked so bidders aren't chasing a moving target. The one exception,
+    // repricing an item nobody has bid on, is handled after this update.
     const data = isActive
       ? { name, description: description || null }
       : {
@@ -65,6 +66,20 @@ export const updateAuctionItem = async (id: string, input: unknown): Promise<Act
         }
 
     await prisma.auctionItem.update({ where: { id }, data })
+
+    // A live auction item with no bids yet can still be repriced. The totalBids guard sits in the
+    // update itself so a bid landing between the read above and this write can't be repriced under.
+    let priceUpdated = false
+    if (isActive && item.sellingFormat === 'AUCTION' && item.totalBids === 0 && startingPrice != null) {
+      const { count } = await prisma.auctionItem.updateMany({
+        where: { id, totalBids: 0 },
+        data: { startingPrice, currentBid: startingPrice, minimumBid: startingPrice, currentPrice: startingPrice }
+      })
+      if (count === 0) {
+        return { success: false, data: null, error: 'A bid came in before the price saved, so the price is now locked' }
+      }
+      priceUpdated = true
+    }
 
     if (photos.length) {
       const [last, existingCount] = await Promise.all([
@@ -99,8 +114,9 @@ export const updateAuctionItem = async (id: string, input: unknown): Promise<Act
       auctionId,
       name,
       updatedBy: gate.userId,
-      // Flags a live edit, where only name and description could have changed
+      // Flags a live edit, where only name, description and (with no bids) starting price could have changed
       duringLiveAuction: isActive,
+      priceUpdated,
       photosAdded: photos.length
     }).catch((error) =>
       createLog('error', 'Failed to push auction-item-updated to super feed', { auctionItemId: id, error: getErrorMessage(error) })
