@@ -13,6 +13,7 @@ import { IAuctionWinningBidder } from 'types/auction.types'
 import { AuctionWinnerPageHeader } from './_components/AuctionWinnerPageHeader'
 import { useRefreshOnSignOut } from '@hooks/useRefreshOnSignOut.hook'
 import { OtherWaysToPay } from './_components/OtherWaysToPay'
+import { AuctionWinnerAddressSection } from './_components/AuctionWinnerAddressSection'
 
 const EYEBROW = 'text-f10 uppercase tracking-[0.25em]'
 
@@ -107,10 +108,15 @@ export default function AuctionWinnerPaymentClient({ winningBidder, savedCards, 
         {/* ── Two column layout ── */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 items-start">
           <div className="space-y-6 min-w-0">
-            <AuctionWinnerPaymentForm winningBidder={winningBidder} savedCards={savedCards} state={state} handlers={handlers} isAuthed />
+            {/* Above both ways to pay, so someone paying by Venmo or check still tells us where to ship */}
+            <AuctionWinnerAddressSection address={user.address} />
+
+            <AuctionWinnerPaymentForm savedCards={savedCards} state={state} handlers={handlers} isAuthed />
 
             {/* No processing fee here: it only exists to cover what Stripe charges on a card */}
-            <OtherWaysToPay total={subtotal} name={fullName || user.email || ''} auctionTitle={auction.title} />
+            <OtherWaysToPay
+              total={subtotal}
+              ships={auctionItems.some((item) => item.requiresShipping)} name={fullName || user.email || ''} auctionTitle={auction.title} />
           </div>
 
           <WinnerOrderSummary

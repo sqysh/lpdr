@@ -7,7 +7,17 @@ import { formatMoney } from 'lib/utils/currency.utils'
 
 type Method = keyof typeof OFFLINE_PAYMENT_INSTRUCTIONS
 
-export function OtherWaysToPay({ total, name, auctionTitle }: { total: number; name: string; auctionTitle: string }) {
+export function OtherWaysToPay({
+  total,
+  ships,
+  name,
+  auctionTitle
+}: {
+  total: number
+  ships: boolean
+  name: string
+  auctionTitle: string
+}) {
   const [open, setOpen] = useState(false)
   const [method, setMethod] = useState<Method | null>(null)
 
@@ -58,6 +68,7 @@ export function OtherWaysToPay({ total, name, auctionTitle }: { total: number; n
                 Put <strong className="text-text-light dark:text-text-dark">&ldquo;{note}&rdquo;</strong> in the payment note so we can
                 match it to your items. We&apos;ll email your receipt once it arrives.
               </p>
+              {ships && <p>Add your shipping address above so we know where to send your items.</p>}
             </div>
           )}
         </div>

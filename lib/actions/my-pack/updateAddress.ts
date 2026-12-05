@@ -6,8 +6,46 @@ import { requireAuth } from 'lib/auth/guards'
 import { getErrorMessage } from 'lib/utils/error.utils'
 import { parseInput } from 'lib/utils/validate.utils'
 import { pusherSuperuser } from 'lib/pusher/pusher.utils'
-import { addressSchema } from 'lib/schemas/address.schema'
+import { addressSchema, type UpdateAddressValues } from 'lib/schemas/address.schema'
+import { sendAdminShippingNotice } from 'lib/email/sendAdminShippingNotice'
 import type { ActionResult } from 'types/action.types'
+
+// A winner marked paid for Venmo or a check before they had an address on file has an auction order
+// with nowhere to ship. The address they save now fills it in, and the rescue gets the shipping notice
+// it missed. Best effort: the address is saved either way
+async function fillUnaddressedAuctionOrders(userId: string, address: UpdateAddressValues) {
+  try {
+    const where = {
+      userId,
+      type: 'AUCTION_PURCHASE' as const,
+      isPhysical: true,
+      shippingStatus: 'PENDING_FULFILLMENT' as const,
+      addressLine1: null
+    }
+    const orders = await prisma.order.findMany({ where, select: { id: true } })
+    if (orders.length === 0) return
+
+    const ids = orders.map((o) => o.id)
+    await prisma.order.updateMany({
+      where: { ...where, id: { in: ids } },
+      data: {
+        addressLine1: address.addressLine1,
+        addressLine2: address.addressLine2,
+        city: address.city,
+        state: address.state,
+        zipPostalCode: address.zipPostalCode,
+        country: address.country
+      }
+    })
+
+    const filled = await prisma.order.findMany({ where: { id: { in: ids } }, include: { items: true } })
+    for (const order of filled) await sendAdminShippingNotice(order)
+
+    await createLog('info', 'Shipping address added to paid auction orders', { userId, orderIds: ids })
+  } catch (error) {
+    await createLog('error', 'Failed to add shipping address to auction orders', { userId, error: getErrorMessage(error) })
+  }
+}
 
 export const updateAddress = async (input: unknown): Promise<ActionResult<null>> => {
   const gate = await requireAuth()
@@ -26,6 +64,8 @@ export const updateAddress = async (input: unknown): Promise<ActionResult<null>>
       update: data,
       create: { ...data, userId: gate.userId }
     })
+
+    await fillUnaddressedAuctionOrders(gate.userId, data)
 
     // Someone adding an address for the first time is usually about to buy something, so it is
     // worth seeing in the feed. The address itself stays out of it: the city is enough to know

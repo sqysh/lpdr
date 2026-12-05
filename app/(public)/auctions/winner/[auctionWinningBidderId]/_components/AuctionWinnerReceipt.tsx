@@ -7,10 +7,14 @@ import { formatDate } from 'lib/utils/date.utils'
 import { formatMoney } from 'lib/utils/currency.utils'
 import { IAuctionWinningBidder } from 'types/auction.types'
 import { LinkBody } from 'components/_common/LinkBody'
+import { AuctionWinnerAddressSection } from './AuctionWinnerAddressSection'
 
 export function AuctionWinnerReceipt({ winningBidder }: { winningBidder: IAuctionWinningBidder }) {
   const subtotal = winningBidder.auctionItems.reduce((sum, item) => sum + item.soldPrice, 0)
   const total = subtotal + (winningBidder.processingFee ?? 0) + (winningBidder.shipping ?? 0)
+  // Someone who paid by Venmo or check may never have been asked where to ship. Saving it here also
+  // fills in their order, so it reaches the rescue without anyone retyping it
+  const needsAddress = winningBidder.auctionItems.some((item) => item.requiresShipping) && !winningBidder.user?.address
 
   return (
     <div className="min-h-dvh bg-white dark:bg-bg-dark flex items-center justify-center px-4 py-12">
@@ -90,6 +94,12 @@ export function AuctionWinnerReceipt({ winningBidder }: { winningBidder: IAuctio
             </p>
           </div>
         </div>
+
+        {needsAddress && (
+          <div className="mt-6">
+            <AuctionWinnerAddressSection address={null} />
+          </div>
+        )}
 
         {/* Back to account */}
         <div className="mt-6 text-center">

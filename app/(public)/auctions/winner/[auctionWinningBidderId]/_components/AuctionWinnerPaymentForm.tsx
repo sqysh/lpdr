@@ -5,22 +5,19 @@ import { ShieldCheck } from 'lucide-react'
 import { IPaymentMethod } from 'types/payment-method.types'
 import { fadeUp } from 'lib/constants/motion.constants'
 import { FormError, SubmitButton, Toggle } from 'components/_primitives'
-import { AuctionWinnerAddressSection } from './AuctionWinnerAddressSection'
 import { SavedCardSelector } from 'components/features/payment/SavedCardSelector'
 import { CoverFeesToggle } from 'components/features/payment/CoverFeesToggle'
 import { CardElementField } from 'components/features/payment/CardElementField'
 import { PaymentHandlers, PaymentState } from '../_types/auction-winner.types'
-import { IAuctionWinningBidder } from 'types/auction.types'
 
 type Props = {
-  winningBidder: IAuctionWinningBidder
   savedCards: IPaymentMethod[]
   isAuthed: boolean
   state: PaymentState
   handlers: PaymentHandlers
 }
 
-export function AuctionWinnerPaymentForm({ winningBidder, savedCards, isAuthed, state, handlers }: Props) {
+export function AuctionWinnerPaymentForm({ savedCards, isAuthed, state, handlers }: Props) {
   const { selectedCardId, useNewCard, loading, error, saveCard, coverFees, processingFee, finalAmount, isValid } = state
   const { onSelectCard, onUseNewCard, onUseSavedCard, onCardChange, onSaveCardToggle, onCoverFeesChange, onSubmit } = handlers
 
@@ -60,9 +57,6 @@ export function AuctionWinnerPaymentForm({ winningBidder, savedCards, isAuthed, 
           </motion.div>
         </AnimatePresence>
       )}
-
-      {/* ── Address ── */}
-      <AuctionWinnerAddressSection address={winningBidder.user?.address} />
 
       {/* ── Options ── */}
       <motion.div variants={fadeUp} initial="hidden" animate="show" custom={4}>
