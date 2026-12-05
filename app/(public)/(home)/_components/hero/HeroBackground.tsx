@@ -19,6 +19,8 @@ export function HeroBackground({ paused }: { paused: boolean }) {
       <video
         ref={videoRef}
         src="/videos/landing-2.mp4"
+        // The first frame, so the hero isn't blank while the video (720p, ~600 KB) loads
+        poster="/videos/landing-2-poster.jpg"
         autoPlay={!paused}
         muted
         loop

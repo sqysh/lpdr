@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Elements, ExpressCheckoutElement, useElements, useStripe } from '@stripe/react-stripe-js'
 import type { StripeExpressCheckoutElementConfirmEvent } from '@stripe/stripe-js'
-import { stripePromise } from 'lib/stripe/stripe-promise'
+import { getStripe } from 'lib/stripe/stripe-promise'
 
 type Props = {
   /** Dollars, including covered fees, so the wallet sheet shows exactly what the card is charged */
@@ -81,7 +81,7 @@ export function ExpressPay({ amount, ...props }: Props) {
   if (amount < 0.5) return null
 
   return (
-    <Elements stripe={stripePromise} options={{ mode: 'payment', amount: Math.round(amount * 100), currency: 'usd' }}>
+    <Elements stripe={getStripe()} options={{ mode: 'payment', amount: Math.round(amount * 100), currency: 'usd' }}>
       <ExpressButtons {...props} />
     </Elements>
   )

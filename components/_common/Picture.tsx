@@ -30,8 +30,12 @@ const Picture: FC<PictureProps> = ({
   role,
   decorative = false,
   style,
-  unoptimized = true
+  unoptimized
 }) => {
+  // The site's own images (public/) go through Next's optimizer: resized to the screen and served as
+  // AVIF/WebP instead of multi-MB originals. Remote images stay as they are unless a caller opts in, since
+  // the optimizer only accepts hosts listed in next.config and each one counts toward Vercel's image quota
+  const skipOptimizer = unoptimized ?? !(src || '/').startsWith('/')
   const resolvedAlt = decorative ? '' : (alt ?? 'Little Paws Dachshund Rescue')
   const ariaHidden = decorative ? true : undefined
 
@@ -47,7 +51,7 @@ const Picture: FC<PictureProps> = ({
       priority={priority}
       loading={priority ? 'eager' : 'lazy'}
       sizes={sizes}
-      unoptimized={unoptimized}
+      unoptimized={skipOptimizer}
       role={role}
       aria-hidden={ariaHidden}
       style={style}

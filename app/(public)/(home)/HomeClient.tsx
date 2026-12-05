@@ -24,7 +24,7 @@ export const HomeClient = ({
     <>
       <Hero auction={auction} showRainbowBridge={memorialsEnabled} />
       <AboutBlock />
-      <AvailableDogsBlock data={dachshunds?.data?.data} />
+      <AvailableDogsBlock data={dachshunds} />
       <AuctionDonationsBanner />
       <LPDRLogo />
       <DogGalleryBlock />

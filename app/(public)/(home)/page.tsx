@@ -16,5 +16,17 @@ export default async function HomePage() {
   const auction =
     navAuction && (navAuction.status === 'ACTIVE' || (navAuction.status === 'DRAFT' && navAuction.isPubliclyVisible)) ? navAuction : null
 
-  return <HomeClient dachshunds={dachshunds} welcomeWieners={welcomeWieners} auction={auction} memorialsEnabled={memorialsEnabled} />
+  // The carousel only shows a name, age, color and first photo. The full RescueGroups record is ~22 KB a dog
+  // (description HTML, related records), all of which would otherwise ship to the browser in the page payload
+  const dogs = (dachshunds.data?.data ?? []).map((dog) => ({
+    id: dog.id,
+    attributes: {
+      name: dog.attributes?.name,
+      ageString: dog.attributes?.ageString,
+      colorDetails: dog.attributes?.colorDetails,
+      photos: dog.attributes?.photos?.slice(0, 1) ?? []
+    }
+  }))
+
+  return <HomeClient dachshunds={dogs} welcomeWieners={welcomeWieners} auction={auction} memorialsEnabled={memorialsEnabled} />
 }

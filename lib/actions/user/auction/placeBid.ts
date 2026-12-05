@@ -1,5 +1,6 @@
 'use server'
 
+import { after } from 'next/server'
 import prisma from 'prisma/client'
 import { createLog } from '../../log/createLog'
 import { pusherSuperuser, pusherTrigger } from 'lib/pusher/pusher.utils'
@@ -105,97 +106,108 @@ export async function placeBid(auctionItemId: string, bidAmount: number) {
       { isolationLevel: 'Serializable' }
     )
 
-    const [updatedItem, sessionUser, details] = await Promise.all([
-      prisma.auctionItem.findUnique({
-        where: { id: auctionItemId },
-        select: {
-          id: true,
-          currentBid: true,
-          minimumBid: true,
-          totalBids: true,
-          topBidder: true,
-          name: true,
-          auction: { select: { customAuctionLink: true, endDate: true } },
-          // Only the photo the outbid email shows: the primary one, or the first if none is marked
-          photos: { orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }], take: 1, select: { url: true } }
-        }
-      }),
-      prisma.user.findUnique({
-        where: { id: userId },
-        select: { firstName: true, lastName: true, email: true }
-      }),
-      stampUserGeoFromRequest(userId)
-    ])
-
-    // The bid is committed either way, so a missing item here only means the follow-up work is
-    // skipped. It is not a reason to tell the bidder their bid failed.
-    if (!updatedItem) {
-      await createLog('warn', 'Auction item disappeared after a bid was committed', { auctionItemId, userId })
-      return { success: true }
-    }
-
-    const bidderName = fullName(sessionUser) || (sessionUser?.email ?? 'Unknown')
-
-    try {
-      await Promise.all([
-        // Public channel. Only the figures the item page renders, nothing carrying an identity.
-        pusherTrigger(`auction-item-${auctionItemId}`, 'bid-placed', {
-          bid: { id: result.id, bidAmount: Number(result.bidAmount), createdAt: result.createdAt },
-          auctionItem: {
-            id: updatedItem.id,
-            currentBid: Number(updatedItem.currentBid),
-            minimumBid: Number(updatedItem.minimumBid),
-            totalBids: updatedItem.totalBids,
-            topBidder: updatedItem.topBidder
-          }
-        }),
-        createLog('info', 'Bid placed', {
-          auctionItemId,
-          bidAmount: Number(result.bidAmount),
-          bidderId: userId,
-          bidderName,
-          ip: details?.ip ?? null,
-          device: details?.device ?? null,
-          city: details?.geoCity ?? null,
-          country: details?.geoCountry ?? null
-        }),
-        pusherSuperuser('bid-placed', {
-          auctionItemId,
-          bidAmount: Number(result.bidAmount),
-          bidderName,
-          email: sessionUser?.email ?? null,
-          itemName: updatedItem.name,
-          currentBid: Number(updatedItem.currentBid),
-          topBidder: updatedItem.topBidder
-        })
-      ])
-    } catch (error) {
-      await createLog('warn', 'Pusher trigger failed after bid placed', {
-        auctionItemId,
-        bidAmount: Number(result.bidAmount),
-        error: getErrorMessage(error)
-      })
-    }
-
-    if (previousTopBid && previousTopBid.userId !== userId) {
+    // The bid is committed, so the bidder hears back now. Everything below (the live update, logs, the
+    // outbid email) runs after the response instead of holding the button for several network round trips
+    after(async () => {
       try {
-        await sendOutbidEmail({
-          email: previousTopBid.user.email,
-          firstName: previousTopBid.user.firstName ?? 'Friend',
-          itemName: updatedItem.name,
-          itemImage: updatedItem.photos[0]?.url ?? null,
-          yourBid: Number(previousTopBid.bidAmount),
-          newBid: bidAmount,
-          minimumBid: bidAmount + 1,
-          endsAt: updatedItem.auction.endDate,
-          // Straight to the bid panel: signed-in readers land ready to bid, signed-out ones are asked to sign in first
-          url: `${process.env.NEXT_PUBLIC_SITE_URL}/auctions/${updatedItem.auction.customAuctionLink}/${updatedItem.id}?bid=1`
-        })
+        const [updatedItem, sessionUser, details] = await Promise.all([
+          prisma.auctionItem.findUnique({
+            where: { id: auctionItemId },
+            select: {
+              id: true,
+              currentBid: true,
+              minimumBid: true,
+              totalBids: true,
+              topBidder: true,
+              name: true,
+              auction: { select: { customAuctionLink: true, endDate: true } },
+              // Only the photo the outbid email shows: the primary one, or the first if none is marked
+              photos: { orderBy: [{ isPrimary: 'desc' }, { sortOrder: 'asc' }], take: 1, select: { url: true } }
+            }
+          }),
+          prisma.user.findUnique({
+            where: { id: userId },
+            select: { firstName: true, lastName: true, email: true }
+          }),
+          stampUserGeoFromRequest(userId)
+        ])
+
+        // The bid is committed either way, so a missing item here only means the follow-up work is
+        // skipped. It is not a reason to tell the bidder their bid failed.
+        if (!updatedItem) {
+          await createLog('warn', 'Auction item disappeared after a bid was committed', { auctionItemId, userId })
+          return
+        }
+
+        const bidderName = fullName(sessionUser) || (sessionUser?.email ?? 'Unknown')
+
+        try {
+          await Promise.all([
+            // Public channel. Only the figures the item page renders, nothing carrying an identity.
+            pusherTrigger(`auction-item-${auctionItemId}`, 'bid-placed', {
+              bid: { id: result.id, bidAmount: Number(result.bidAmount), createdAt: result.createdAt },
+              auctionItem: {
+                id: updatedItem.id,
+                currentBid: Number(updatedItem.currentBid),
+                minimumBid: Number(updatedItem.minimumBid),
+                totalBids: updatedItem.totalBids,
+                topBidder: updatedItem.topBidder
+              }
+            }),
+            // The auction page listens on the auction's channel, not each item's, so it needs its own nudge to
+            // refresh its grid. It batches bursts itself; the item id is all it needs
+            pusherTrigger(`auction-${result.auctionId}`, 'bid-placed', { auctionItemId }),
+            createLog('info', 'Bid placed', {
+              auctionItemId,
+              bidAmount: Number(result.bidAmount),
+              bidderId: userId,
+              bidderName,
+              ip: details?.ip ?? null,
+              device: details?.device ?? null,
+              city: details?.geoCity ?? null,
+              country: details?.geoCountry ?? null
+            }),
+            pusherSuperuser('bid-placed', {
+              auctionItemId,
+              bidAmount: Number(result.bidAmount),
+              bidderName,
+              email: sessionUser?.email ?? null,
+              itemName: updatedItem.name,
+              currentBid: Number(updatedItem.currentBid),
+              topBidder: updatedItem.topBidder
+            })
+          ])
+        } catch (error) {
+          await createLog('warn', 'Pusher trigger failed after bid placed', {
+            auctionItemId,
+            bidAmount: Number(result.bidAmount),
+            error: getErrorMessage(error)
+          })
+        }
+
+        if (previousTopBid && previousTopBid.userId !== userId) {
+          try {
+            await sendOutbidEmail({
+              email: previousTopBid.user.email,
+              firstName: previousTopBid.user.firstName ?? 'Friend',
+              itemName: updatedItem.name,
+              itemImage: updatedItem.photos[0]?.url ?? null,
+              yourBid: Number(previousTopBid.bidAmount),
+              newBid: bidAmount,
+              minimumBid: bidAmount + 1,
+              endsAt: updatedItem.auction.endDate,
+              // Straight to the bid panel: signed-in readers land ready to bid, signed-out ones are asked to sign in first
+              url: `${process.env.NEXT_PUBLIC_SITE_URL}/auctions/${updatedItem.auction.customAuctionLink}/${updatedItem.id}?bid=1`
+            })
+          } catch (error) {
+            // A failed email must not surface as a failed bid: the bid is already committed
+            await createLog('warn', 'Outbid email failed', { auctionItemId, error: getErrorMessage(error) })
+          }
+        }
       } catch (error) {
-        // A failed email must not surface as a failed bid: the bid is already committed
-        await createLog('warn', 'Outbid email failed', { auctionItemId, error: getErrorMessage(error) })
+        await createLog('warn', 'Post-bid follow-up failed', { auctionItemId, error: getErrorMessage(error) })
       }
-    }
+    })
 
     return { success: true }
   } catch (error: any) {

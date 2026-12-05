@@ -97,6 +97,7 @@ export default function InstagramBlock() {
                   priority={false}
                   src={photo.src}
                   alt=""
+                  sizes={i === 0 ? '(min-width: 1200px) 600px, (min-width: 620px) 50vw, 100vw' : '(min-width: 1200px) 300px, (min-width: 620px) 25vw, 50vw'}
                   className={`absolute inset-0 w-full h-full object-cover ${photo.objectPosition} transition-transform duration-700 group-hover:scale-105`}
                 />
 

@@ -91,6 +91,8 @@ export const DogGalleryBlock = () => {
             <Picture
               src={dog.image}
               alt={dog.alt}
+              // Two columns on phones, four from sm; the featured and wide tiles span two
+              sizes={dog.span === 'featured' || dog.span === 'wide' ? '(min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 25vw, 50vw'}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
             />
 
