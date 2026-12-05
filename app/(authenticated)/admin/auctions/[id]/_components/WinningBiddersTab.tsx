@@ -105,6 +105,8 @@ export function WinningBiddersTab({ auction }: { auction: IAuctionDetail }) {
                 const name = [bidder.user?.firstName, bidder.user?.lastName].filter(Boolean).join(' ') || bidder.user?.email || 'Guest'
                 const paid = bidder.winningBidPaymentStatus === 'PAID'
                 const items = bidder.auctionItems ?? []
+                // Paid by Venmo or check before giving an address: their winner page asks for it
+                const needsAddress = paid && items.some((i) => i.requiresShipping) && !bidder.user?.address
                 const shipping = Number(bidder.shipping ?? 0)
                 const note = paymentNote(bidder, endedAt)
                 const reminders = bidder.emailNotificationCount ?? 0
@@ -158,10 +160,13 @@ export function WinningBiddersTab({ auction }: { auction: IAuctionDetail }) {
                     </td>
 
                     <td className="px-4 py-2.5">
-                      {!paid && (
+                      {(!paid || needsAddress) && (
                         <div className="flex items-center justify-end gap-4 whitespace-nowrap">
+                          {needsAddress && <span className="text-[10px] font-mono text-amber-600 dark:text-amber-400">No address</span>}
                           <CopyPaymentLink bidderId={bidder.id} name={name} />
-                          <MarkWinnerPaidButton winningBidderId={bidder.id} name={name} total={Number(bidder.totalPrice ?? 0)} />
+                          {!paid && (
+                            <MarkWinnerPaidButton winningBidderId={bidder.id} name={name} total={Number(bidder.totalPrice ?? 0)} />
+                          )}
                         </div>
                       )}
                     </td>
